@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Learning Journey</title>
+
+  <style>
+    /* ======== BASIC STYLING ======== */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f7fa;
+      color: #333;
+      transition: all 0.4s ease;
+    }
+
+    header {
+      text-align: center;
+      background-color: #4a90e2;
+      color: white;
+      padding: 20px 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.2rem;
+    }
+
+    .container {
+      width: 80%;
+      margin: 40px auto;
+      position: relative;
+    }
+
+    /* ======== TIMELINE DESIGN ======== */
+    .timeline {
+      position: relative;
+      margin: 20px 0;
+      padding: 0;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background-color: #4a90e2;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+
+    .journey {
+      padding: 20px;
+      background-color: white;
+      position: relative;
+      width: 45%;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin: 20px 0;
+      transition: transform 0.3s;
+    }
+
+    .journey:hover {
+      transform: scale(1.03);
+    }
+
+    .journey.left {
+      left: 0;
+    }
+
+    .journey.right {
+      left: 55%;
+    }
+
+    .journey::after {
+      content: '';
+      position: absolute;
+      top: 20px;
+      width: 20px;
+      height: 20px;
+      background-color: #4a90e2;
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    .journey.left::after {
+      right: -10px;
+    }
+
+    .journey.right::after {
+      left: -10px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #4a90e2;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* ======== BUTTON ======== */
+    .toggle-btn {
+      display: block;
+      margin: 20px auto;
+      background-color: #4a90e2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background-color: #357ab8;
+    }
+
+    /* ======== DARK MODE ======== */
+    .dark-mode {
+      background-color: #1a1a1a;
+      color: #f0f0f0;
+    }
+
+    .dark-mode header {
+      background-color: #222;
+    }
+
+    .dark-mode .journey {
+      background-color: #333;
+      color: #f0f0f0;
+    }
+
+    .dark-mode .timeline::after {
+      background-color: #ffb703;
+    }
+
+    .dark-mode h2 {
+      color: #ffb703;
+    }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>My Learning Journey</h1>
+    <p>From School to College</p>
+  </header>
+
+  <button class="toggle-btn" onclick="toggleMode()">🌙 Toggle Dark/Light Mode</button>
+
+  <div class="container">
+    <div class="timeline">
+      <div class="journey left">
+        <h2>🏫 School Life</h2>
+        <p>
+          My journey began in school, where I discovered my curiosity for learning. 
+          I enjoyed subjects like science and computers, participated in cultural activities, 
+          and built the foundation of discipline and teamwork.
+        </p>
+      </div>
+
+      <div class="journey right">
+        <h2>🎓 College Life</h2>
+        <p>
+          College helped me transform my interests into skills. 
+          I learned programming, developed projects, participated in hackathons, 
+          and started shaping my future career goals with confidence and passion.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======== JAVASCRIPT FUNCTION ========
+    function toggleMode() {
+      document.body.classList.toggle("dark-mode");
+    }
+  </script>
+</body>
+</html>
